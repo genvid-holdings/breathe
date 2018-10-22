@@ -74,25 +74,23 @@ Development is currently done with:
 
 - Python 2.7
 - Docutils 0.11
-- Sphinx 1.4
+- Sphinx 1.7.5
 - Doxygen 1.8.4
 
 Doxygen 1.5.1 seems to produce xml with repeated sections which causes Breathe
 some confusion. Not sure when this was resolved but it might be best to go for
 the latest possible.
 
-Mailing List
-------------
+Mailing List Archives
+---------------------
 
-There is a mailing list available on Google groups:
-
-    https://groups.google.com/forum/#!forum/sphinx-breathe
+The archive for the Google groups list can be found
+`here <https://groups.google.com/forum/#!forum/sphinx-breathe>`__.
 
 The previous mailing list was on `librelist.com <http://librelist.com>`__ and the
 archives are available `here <http://librelist.com/browser/breathe/>`__.
 
-The mailing list is quieter than the Github repository so feel free to post
-questions as Github issues.
+Please post new questions as GitHub issues.
 
 Examples
 --------
@@ -111,7 +109,7 @@ Alternatives
 
 Breathe is not the only solution to this problem. These are the alternatives
 that we know about. We are very happy to list others if you'd like to provide a
-link in a github issue or get in touch on the mailing list.
+link in a GitHub issue.
 
 - `Gasp <https://github.com/troelsfr/Gasp>`_
 - `Robin <https://bitbucket.org/reima/robin>`_
@@ -169,6 +167,44 @@ Change Log
 ----------
 
 Inspired by `Keepachangelog.com <http://keepachangelog.com/>`__.
+
+- Unreleased - Breathe v4.11.0
+
+  - Fix typo in quickstart. #393
+
+- 2018-08-07 - Breathe v4.10.0
+
+  - Explicitly use Sphinx 1.7.5 for CI and dev. #385
+  - Print filename when printing ParserException. #390
+
+- 2018-06-03 - Breathe v4.9.1
+
+  - Don't append separator for paragraph type. #382
+
+- 2018-06-01 - Breathe v4.9.0
+
+  - Render newlines as separate paragraphs. #380
+
+- 2018-05-26 - Breathe v4.8.0
+
+  - Add quiet option to apidoc. #375
+  - Add PHP domain. #351
+  - Keep templates on adjacent lines. #300
+  - Show reference qualification for methods. #332
+  - Adapt tests/CI to newest Sphinx version. #377
+  - More robust name regex in renderer. #370
+  - Show base classes using Sphinx's cpp domain. #295
+  - Fix domain detection when rendering groups. #365
+  - Return parallel_{read,write}_safe true for Sphinx's -j. #376
+
+- 2017-10-09 - Breathe v4.7.3
+
+  - Support for enums in the cpp domain.
+  - Handle case where compoundref does not have a refid value associated.
+
+- 2017-08-15 - Breathe v4.7.2
+
+  - Fix issue with packaging on Python 2.7 with wheels.
 
 - 2017-08-13 - Breathe v4.7.1
 

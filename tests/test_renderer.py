@@ -59,9 +59,16 @@ class MockConfig(object):
     cpp_index_common_prefix = []
 
 
+class MockApp(object):
+    def __init__(self):
+        self.doctreedir = None
+        self.srcdir = None
+        self.config = MockConfig()
+
+
 class MockState:
     def __init__(self):
-        env = sphinx.environment.BuildEnvironment(None, None, MockConfig())
+        env = sphinx.environment.BuildEnvironment(MockApp())
         CPPDomain(env)
         CDomain(env)
         env.temp_data['docname'] = 'mock-doc'
@@ -277,6 +284,34 @@ def test_render_const_func():
                                virt='non-virtual', const='yes')
     signature = find_node(render(member_def), 'desc_signature')
     assert '_CPPv2NK1fEv' in signature['ids']
+
+
+def test_render_lvalue_func():
+    member_def = TestMemberDef(kind='function', definition='void f', argsstring='()',
+                               virt='non-virtual', refqual='lvalue')
+    signature = find_node(render(member_def), 'desc_signature')
+    assert signature.astext().endswith('&')
+
+
+def test_render_rvalue_func():
+    member_def = TestMemberDef(kind='function', definition='void f', argsstring='()',
+                               virt='non-virtual', refqual='rvalue')
+    signature = find_node(render(member_def), 'desc_signature')
+    assert signature.astext().endswith('&&')
+
+
+def test_render_const_lvalue_func():
+    member_def = TestMemberDef(kind='function', definition='void f', argsstring='()',
+                               virt='non-virtual', const='yes', refqual='lvalue')
+    signature = find_node(render(member_def), 'desc_signature')
+    assert signature.astext().endswith('const &')
+
+
+def test_render_const_rvalue_func():
+    member_def = TestMemberDef(kind='function', definition='void f', argsstring='()',
+                               virt='non-virtual', const='yes', refqual='rvalue')
+    signature = find_node(render(member_def), 'desc_signature')
+    assert signature.astext().endswith('const &&')
 
 
 def test_render_variable_initializer():
